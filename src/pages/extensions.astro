@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import FormatterVisual from '../components/spotlights/FormatterVisual.astro';
 import PreviewVisual from '../components/spotlights/PreviewVisual.astro';
 import AddressVisual from '../components/spotlights/AddressVisual.astro';
+import SeoVisual from '../components/spotlights/SeoVisual.astro';
 import VisualRuntime from '../components/spotlights/VisualRuntime.astro';
 
 const REPO = 'https://github.com/CairnCMS/extensions';
@@ -24,12 +25,20 @@ type Extension = {
 
 const extensions: Extension[] = [
 	{
+		name: 'SEO Metadata',
+		slug: 'seo-metadata',
+		kind: 'Bundle',
+		body: 'Edit page titles, meta descriptions, and social sharing images for each item, with search and social previews and length checks as you type. Fill in titles and descriptions from a template, and check each item’s SEO status from the collection list.',
+		requires: '1.8.0',
+		isNew: true,
+		visual: SeoVisual,
+	},
+	{
 		name: 'Formatter',
 		slug: 'formatter',
 		kind: 'Flow operation',
 		body: 'Clean up and format field values in Flows without writing a script. Normalize phone numbers, tidy text, generate slugs, and format dates and numbers for any locale, then save the result or reject values that can’t be formatted.',
 		requires: '1.6.1',
-		isNew: true,
 		visual: FormatterVisual,
 	},
 	{

@@ -1,0 +1,95 @@
+---
+// The SEO Metadata interface on a journal entry. The page title starts empty
+// and flagged missing; the editor generates it from the title template, and
+// its length check and the search preview fill in. The lengths, messages, and
+// placeholders are the extension's own.
+import Icon from './Icon.astro';
+
+const title = 'Little Devils Tower by way of Sylvan Lake | Waystone';
+const description =
+	'A half-day scramble from Sylvan Lake to the top of Little Devils Tower, with views of the Cathedral Spires and a loop back through the pines.';
+const tabs = ['Basic', 'Advanced', 'Keyphrase'];
+
+// The extension's recommended lengths. Progress fills against the maximum.
+const hint = (min: number, max: number, length: number) =>
+	`${min}-${max} characters recommended. (Current: ${length})`;
+const progress = (length: number, max: number) => `${Math.min((length / max) * 100, 100)}%`;
+---
+
+<div
+	class="sv sv-seo position-relative overflow-hidden rounded"
+	data-sv
+	role="img"
+	aria-label="A journal entry in CairnCMS with an SEO Metadata field. The page title is empty and flagged missing until the editor generates it from a template; its length check turns ideal, and the search preview beside it shows the new title above the meta description."
+>
+	<div class="sv-page sv-seo__page position-absolute sv-rise">
+		<div class="sv-head d-flex align-items-center">
+			<span class="sv-round d-inline-grid flex-shrink-0 rounded-circle sv-round--soft"><Icon name="arrow_back" /></span>
+			<span class="sv-titles d-flex flex-column">
+				<span class="sv-crumb text-nowrap">Journal</span>
+				<span class="sv-title fw-semibold text-nowrap">Editing Item</span>
+			</span>
+			<span class="flex-fill"></span>
+			<span class="sv-round d-inline-grid flex-shrink-0 rounded-circle sv-round--primary"><Icon name="check" /></span>
+		</div>
+
+		<div class="sv-seo__field d-flex flex-column sv-rise" style="--d: 150">
+			<span class="sv-form__label fw-semibold">SEO</span>
+			<div class="sv-seo__tabs d-flex">
+				{tabs.map((tab, i) => <span class:list={['sv-seo__tab fw-semibold text-nowrap', i === 0 && 'is-active']}>{tab}</span>)}
+			</div>
+
+			<div class="sv-seo__body d-grid">
+				<div class="sv-seo__fields d-flex flex-column">
+					<div class="sv-seo__meta d-flex flex-column">
+						<span class="sv-form__label fw-semibold">Page Title</span>
+						<div class="position-relative">
+							<span class="sv-input d-flex align-items-center text-nowrap overflow-hidden">
+								<span class="sv-seo__cell d-grid flex-fill">
+									<span class="sv-seo__placeholder text-truncate">Enter your SEO title</span>
+									<span class="sv-seo__value text-truncate">{title}</span>
+								</span>
+								<span class="sv-seo__generate d-inline-grid flex-shrink-0"><Icon name="auto_fix_high" /></span>
+							</span>
+							<span class="sv-seo__tip position-absolute z-1 text-nowrap">Generate from template</span>
+						</div>
+						<span class="sv-seo__bar d-block">
+							<span class="sv-seo__progress sv-seo__progress--title d-block" style={`--p: ${progress(title.length, 60)}`}></span>
+						</span>
+						<span class="sv-seo__hint sv-seo__cell d-grid">
+							<span class="sv-seo__was">Missing {hint(45, 60, 0)}</span>
+							<span class="sv-seo__now">Ideal {hint(45, 60, title.length)}</span>
+						</span>
+					</div>
+
+					<div class="sv-seo__meta d-flex flex-column">
+						<span class="sv-form__label fw-semibold">Meta Description</span>
+						<span class="sv-input sv-seo__textarea d-block">{description}</span>
+						<span class="sv-seo__bar d-block">
+							<span class="sv-seo__progress d-block" style={`--p: ${progress(description.length, 160)}`}></span>
+						</span>
+						<span class="sv-seo__hint">Ideal {hint(130, 160, description.length)}</span>
+					</div>
+				</div>
+
+				<div class="sv-seo__meta d-flex flex-column">
+					<span class="sv-form__label fw-semibold">Search Preview</span>
+					<div class="sv-seo__serp">
+						<div class="sv-seo__site d-flex align-items-center">
+							<Icon name="public" />
+							<span class="d-flex flex-column overflow-hidden">
+								<span class="text-truncate">Waystone</span>
+								<span class="text-truncate">https://cms.waystone.dev › journal</span>
+							</span>
+						</div>
+						<span class="sv-seo__serp-title sv-seo__cell d-grid">
+							<span class="sv-seo__was">Enter a title to see preview</span>
+							<span class="sv-seo__now"><span class="sv-seo__mark">{title}</span></span>
+						</span>
+						<p class="sv-seo__serp-desc m-0">{description}</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

@@ -2460,3 +2460,242 @@ $sv-acc-row: 2.1em;
 		animation: sv-lp-mark 1600ms ease-out 2550ms both;
 	}
 }
+
+// --- SEO Metadata (extensions page) ------------------------------------------
+
+.sv-seo__page {
+	top: 1.75em;
+	left: 1.5em;
+	right: -0.75em;
+	bottom: -1em;
+	padding: 1.25em 1.5em;
+}
+
+.sv-seo__field {
+	gap: 0.3em;
+	margin-top: 1.125em;
+}
+
+// The interface's tabs: a sunken strip with the open tab lifted out of it.
+.sv-seo__tabs {
+	gap: 0.35em;
+	margin-bottom: 0.45em;
+	padding: 0.2em;
+	background-color: var(--sv-soft);
+	border-radius: var(--sv-radius);
+}
+
+.sv-seo__tab {
+	padding: 0.2em 0.7em;
+	border-radius: 0.4em;
+	font-size: 0.75em;
+	color: var(--sv-muted);
+
+	&.is-active {
+		background-color: var(--sv-card);
+		color: var(--c-ink);
+	}
+}
+
+// The interface stacks these; side by side, the preview stays in view.
+.sv-seo__body {
+	grid-template-columns: minmax(0, 1fr) 13em;
+	gap: 1.25em;
+	align-items: start;
+}
+
+.sv-seo__fields {
+	gap: 0.75em;
+}
+
+.sv-seo__meta {
+	gap: 0.3em;
+}
+
+// Before and after values share one cell. Unarmed, only the after shows.
+.sv-seo__cell > span {
+	grid-area: 1 / 1;
+	min-width: 0;
+}
+
+.sv-seo__placeholder {
+	color: var(--sv-muted);
+	opacity: 0;
+}
+
+.sv-seo__was {
+	opacity: 0;
+}
+
+// Generate from template: a small secondary button at the end of the input.
+.sv-seo__generate {
+	place-items: center;
+	width: 1.6em;
+	height: 1.6em;
+	margin-right: -0.45em;
+	background-color: var(--sv-soft);
+	border-radius: 0.35em;
+
+	.sv-i {
+		width: 1.15em;
+		height: 1.15em;
+	}
+}
+
+// The app's tooltip, inverted, under the button it names.
+.sv-seo__tip {
+	top: calc(100% + 0.55em);
+	right: -0.35em;
+	padding: 0.3em 0.6em;
+	background-color: var(--c-ink);
+	border-radius: 0.2em;
+	font-size: 0.6875em;
+	color: var(--sv-card);
+	opacity: 0;
+
+	&::after {
+		content: '';
+		position: absolute;
+		bottom: 100%;
+		right: 1.4em;
+		border: 0.35em solid transparent;
+		border-top: 0;
+		border-bottom-color: var(--c-ink);
+	}
+}
+
+.sv-seo__bar {
+	height: 0.3em;
+	background-color: var(--sv-soft);
+	border-radius: 0.15em;
+}
+
+.sv-seo__progress {
+	width: var(--p);
+	height: 100%;
+	background-color: var(--sv-ok);
+	border-radius: inherit;
+}
+
+.sv-seo__hint {
+	font-size: 0.6875em;
+	line-height: 1.3;
+	color: var(--sv-muted);
+}
+
+.sv-seo__textarea {
+	height: auto;
+	padding: 0.5em 0.75em;
+	line-height: 1.45;
+	white-space: normal;
+}
+
+// The search preview, set in the sans serif of a results page.
+.sv-seo__serp {
+	padding: 0.8em 0.75em;
+	background-color: var(--sv-card);
+	border: 1px solid var(--sv-line);
+	border-radius: var(--sv-radius);
+	font-family: arial, sans-serif;
+}
+
+.sv-seo__site {
+	gap: 0.4em;
+	margin-bottom: 0.35em;
+	font-size: 0.625em;
+	line-height: 1.3;
+	color: var(--sv-muted);
+
+	> .sv-i {
+		width: 1.6em;
+		height: 1.6em;
+		color: var(--c-ink);
+	}
+}
+
+.sv-seo__serp-title {
+	margin-bottom: 0.2em;
+	font-size: 0.95em;
+	line-height: 1.3;
+	color: var(--c-ink);
+}
+
+.sv-seo__mark {
+	border-radius: 0.15em;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}
+
+.sv-seo__serp-desc {
+	font-size: 0.6875em;
+	line-height: 1.5;
+	color: var(--sv-muted);
+}
+
+@keyframes sv-seo-tip {
+	0% {
+		opacity: 0;
+		transform: translateY(-0.3em);
+	}
+
+	15%,
+	80% {
+		opacity: 1;
+		transform: none;
+	}
+
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes sv-seo-grow {
+	from {
+		width: 0;
+	}
+}
+
+@keyframes sv-seo-mark {
+	from {
+		background-color: rgba(var(--c-accent-rgb), 0.28);
+	}
+}
+
+// The template button's tooltip shows and the button is pressed. The title
+// fills in, its length check turns ideal, and the search preview takes the
+// new title.
+.sv-seo.is-armed {
+	.sv-seo__tip {
+		animation: sv-seo-tip 950ms ease 750ms both;
+	}
+
+	.sv-seo__generate {
+		animation: sv-press 450ms ease 1300ms both;
+	}
+
+	.sv-seo__placeholder,
+	.sv-seo__hint .sv-seo__was {
+		animation: sv-hide 1ms step-start 1550ms both;
+	}
+
+	.sv-seo__value,
+	.sv-seo__hint .sv-seo__now {
+		animation: sv-fade 200ms ease 1550ms both;
+	}
+
+	.sv-seo__progress--title {
+		animation: sv-seo-grow 500ms $sv-ease 1550ms both;
+	}
+
+	.sv-seo__serp-title .sv-seo__was {
+		animation: sv-hide 1ms step-start 1750ms both;
+	}
+
+	.sv-seo__serp-title .sv-seo__now {
+		animation: sv-fade 1ms step-start 1750ms both;
+	}
+
+	.sv-seo__mark {
+		animation: sv-seo-mark 1600ms ease-out 1750ms both;
+	}
+}
